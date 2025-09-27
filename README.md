@@ -6,15 +6,97 @@ This n8n workflow automates the complete blog publishing process from content pl
 
 ## Architecture
 
+### Workflow Diagram
+
+```mermaid
+graph TD
+    A[Schedule Trigger<br/>Daily at 4:00 AM] --> B[Google Sheets<br/>Read Content Calendar]
+    B --> C{Date Validation<br/>Check Publish Date}
+    C -->|Date Match| D[Get Website Sitemap]
+    C -->|No Match| Z[End Workflow]
+    
+    D --> E[XML Parser<br/>Parse Sitemap]
+    E --> F[Extract URLs<br/>For Internal Linking]
+    F --> G[Aggregate URLs]
+    
+    G --> H[Table of Contents Generator<br/>AI Agent + Tavily Research]
+    H --> I[Create Article Sections<br/>Split TOC into Individual Sections]
+    I --> J[Generate Content<br/>AI Agent + Research Citations]
+    
+    J --> K[Merge Content<br/>Combine All Sections]
+    K --> L[Content Editor<br/>Final Article Assembly]
+    L --> M[Title Maker<br/>SEO-Optimized Headlines]
+    M --> N[Slug Generator<br/>URL-Friendly Format]
+    N --> O[Meta Description<br/>160 Character Summary]
+    
+    O --> P[Image Prompt Creator<br/>Healthcare Theme Generator]
+    P --> Q[Alt Text Generator<br/>Accessibility Description]
+    Q --> R[DALL-E Image Generation<br/>Professional Healthcare Illustrations]
+    R --> S[Image Resize<br/>Optimize for Web]
+    S --> T[Upload to WordPress<br/>Media Library]
+    T --> U[Update Image Metadata<br/>Title, Alt Text, Caption]
+    
+    U --> V[Create WordPress Post<br/>Draft Status]
+    V --> W[Set Featured Image<br/>Link Generated Image]
+    W --> X[Publication Complete<br/>Ready for Review]
+    
+    subgraph "Stage 1: Content Planning"
+        A
+        B
+        C
+    end
+    
+    subgraph "Stage 2: Research & Structure"
+        D
+        E
+        F
+        G
+        H
+        I
+    end
+    
+    subgraph "Stage 3: Content Generation"
+        J
+        K
+        L
+    end
+    
+    subgraph "Stage 4: Metadata & SEO"
+        M
+        N
+        O
+    end
+    
+    subgraph "Stage 5: Image Processing"
+        P
+        Q
+        R
+        S
+        T
+        U
+    end
+    
+    subgraph "Stage 6: WordPress Publishing"
+        V
+        W
+        X
+    end
+    
+    style A fill:#e1f5fe
+    style X fill:#e8f5e8
+    style Z fill:#ffebee
+```
+
 ### Workflow Components
 
-The workflow consists of five main stages:
+The workflow consists of six main stages:
 
 1. **Content Planning & Scheduling**
-2. **Content Generation**
-3. **Metadata Creation**
-4. **Image Generation & Processing**
-5. **WordPress Publishing**
+2. **Research & Structure Generation**
+3. **Content Creation**
+4. **Metadata & SEO Optimization**
+5. **Image Generation & Processing**
+6. **WordPress Publishing**
 
 ## Features
 
@@ -175,46 +257,3 @@ The workflow expects a Google Sheets document with the following columns:
 4. **Schedule Activation**: Enable daily trigger
 5. **Monitor Execution**: Review logs and output quality
 
-## Maintenance
-
-### Regular Tasks
-
-- Monitor API usage and limits
-- Review content quality and accuracy
-- Update citation sources and internal links
-- Optimize image generation prompts
-
-### Troubleshooting
-
-- Check API credential validity
-- Verify Google Sheets access permissions
-- Confirm WordPress REST API functionality
-- Monitor workflow execution logs
-
-## Security Considerations
-
-- API keys stored securely in n8n credentials
-- WordPress authentication via REST API
-- Google Sheets access through OAuth2
-- No sensitive data in workflow JSON
-
-## Performance Metrics
-
-- **Execution Time**: Approximately 5-10 minutes per article
-- **Resource Usage**: Moderate AI API consumption
-- **Success Rate**: High automation reliability
-- **Content Quality**: Professional, research-backed articles
-
-## Support & Documentation
-
-For technical support or workflow modifications, refer to:
-- n8n documentation for node configurations
-- OpenAI API documentation for model parameters
-- WordPress REST API documentation for publishing options
-- Google Sheets API documentation for data management
-
----
-
-**Version**: 1.0  
-**Last Updated**: 2024  
-**Compatibility**: n8n v1.0+
